@@ -2,6 +2,20 @@
 
 A Google Apps Script that generates pre-enrollment self-assessment forms for GoInnovior's internship/workshop programs. Each run produces a native Google Form (with a linked response Sheet), organized in Drive by course and batch — driven entirely by data, so adding a new course or batch never requires touching the form-building logic.
 
+**Contents:** [What it does](#what-it-does) · [Setup](#setup) · [Adding a new course](#adding-a-new-course) · [Editing an existing course](#editing-an-existing-course) · [Known issues](#known-issues) · [Folder structure](#folder-structure-in-drive)
+
+```mermaid
+flowchart LR
+  C[Course data<br/>modules and topics] --> S[Apps Script]
+  B[Batch name] --> S
+  S --> Q{Form already exists?}
+  Q -- yes --> X[Stop, no duplicate]
+  Q -- no --> F[Google Form] --> R[Response Sheet]
+  F --> D[(Drive<br/>course / batch folder)]
+  R --> D
+  D --> T[Shared with staff]
+```
+
 ## What it does
 
 For a given course and batch, the script:
@@ -99,3 +113,8 @@ Parent Folder (PARENT_FOLDER_ID)
 ## License
 
 Internal GoInnovior tooling — not published for external distribution.
+
+
+## Contact
+
+Made by **Tasnim Rahman Tanim** · [GitHub](https://github.com/TanimSec) · [LinkedIn](https://www.linkedin.com/in/contacttasnimrahmantanim)
